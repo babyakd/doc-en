@@ -1616,6 +1616,33 @@
    Using this pattern, both <literal>Sun</literal> and <literal>Sat</literal>
    would be stored in backreference 1.
   </para>
+
+  <para>
+   In a branch reset group (<literal>(?|...)</literal>), capturing groups with
+   the same number in different alternatives may have the same name.
+   With the default match order, <function>preg_match_all</function> stores
+   the captures in the <parameter>matches</parameter> array under both the
+   group name and number.
+   <example>
+    <title>Named captures in a branch reset group</title>
+    <programlisting role="php">
+<![CDATA[
+<?php
+preg_match_all('/(?|(?<x>f)oo|(?<x>b)(ar|az))/', 'foo bar baz qux', $matches);
+echo implode(', ', $matches['x']), "\n";
+echo implode(', ', $matches[1]), "\n";
+?>
+]]>
+    </programlisting>
+    &example.outputs;
+    <screen>
+<![CDATA[
+f, b, b
+f, b, b
+]]>
+    </screen>
+   </example>
+  </para>
  </section>
 
  <section xml:id="regexp.reference.repetition">
